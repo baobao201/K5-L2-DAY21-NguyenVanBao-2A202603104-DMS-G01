@@ -1,0 +1,48 @@
+{
+  "before": {
+    "decision": "Hold",
+    "reasons": [
+      "no adjudicated reference / gold for the sample"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 1432,
+        "confirmed_errors": 299,
+        "rate": 0.20879888268156424
+      },
+      "A_landmark_points": {
+        "n": 600,
+        "confirmed_errors": 37,
+        "rate": 0.06166666666666667
+      },
+      "B_events": {
+        "n": 5,
+        "confirmed_errors": 2,
+        "rate": 0.4
+      }
+    }
+  },
+  "after": {
+    "decision": "Hold",
+    "reasons": [
+      "no adjudicated reference / gold for the sample"
+    ],
+    "rates": {
+      "A_state_frames": {
+        "n": 1432,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "A_landmark_points": {
+        "n": 600,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      },
+      "B_events": {
+        "n": 4,
+        "confirmed_errors": 0,
+        "rate": 0.0
+      }
+    }
+  }
+}

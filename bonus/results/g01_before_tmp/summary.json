@@ -1,0 +1,75 @@
+{
+  "note": "Automatic flags are review requests, not confirmed label errors. Confirmed errors require reviewer decisions.",
+  "meta": {
+    "rules": [
+      "X_TMP_BROKEN_EVENT",
+      "X_TMP_FLICKER",
+      "X_TMP_GAZE_WHILE_CLOSED",
+      "X_TMP_LONG_HALF_EYE",
+      "X_TMP_NEAR_THRESHOLD"
+    ],
+    "guideline_version": "dms-lab-v1.1",
+    "annotation_version": "2c2b5d0cd3c6,842a90afcfc0,a03313c20631,f700d4d7891c",
+    "by_modality": {
+      "synthetic_rgb": 8,
+      "simulated_gray": 1
+    },
+    "by_scenario": {
+      "fatigue": 6,
+      "distraction": 1,
+      "occlusion": 2
+    },
+    "by_annotator": "n/a (set annotator_id in assignments.csv)"
+  },
+  "units_checked": {
+    "clips": 3,
+    "state_frames": 1440,
+    "state_frames_visible": 1432,
+    "state_frames_unknown_any": 103,
+    "events": 5,
+    "events_confirmed": 3,
+    "events_pending": 0,
+    "landmark_images": 4,
+    "landmark_faces": 4,
+    "landmark_points": 200
+  },
+  "flags_total": 9,
+  "by_severity": {
+    "blocker": 0,
+    "error": 0,
+    "review": 9
+  },
+  "by_rule": {
+    "X_TMP_GAZE_WHILE_CLOSED": 5,
+    "X_TMP_LONG_HALF_EYE": 1,
+    "X_TMP_NEAR_THRESHOLD": 3
+  },
+  "by_rule_severity": {
+    "X_TMP_GAZE_WHILE_CLOSED": {
+      "review": 5
+    },
+    "X_TMP_LONG_HALF_EYE": {
+      "review": 1
+    },
+    "X_TMP_NEAR_THRESHOLD": {
+      "review": 3
+    }
+  },
+  "by_clip": {
+    "g01-c1": 6,
+    "g01-c2": 1,
+    "g01-c3": 2
+  },
+  "by_modality": {
+    "synthetic_rgb": 8,
+    "simulated_gray": 1
+  },
+  "by_scenario": {
+    "fatigue": 6,
+    "distraction": 1,
+    "occlusion": 2
+  },
+  "confirmed_errors": 0,
+  "blockers": 0,
+  "accuracy": "not_evaluated"
+}

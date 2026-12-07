@@ -39,7 +39,7 @@
 | Kiên | `python -m dms_lab create-tasks --clips c1` | State `g01-c1` và landmark `g01-c1` + `g01-c1r` |
 | Khanh | `python -m dms_lab create-tasks --clips c2` | State `g01-c2` và landmark `g01-c2` + `g01-c2r` |
 | Điệp | `python -m dms_lab create-tasks --clips c3` | State `g01-c3` và landmark `g01-c3` + `g01-c3r` |
-| Bảo | `python -m dms_lab create-tasks --clips c1 --replica 2` | Chỉ 3 ảnh tổng hợp `g01-c1`; không tạo thêm task state và không có `g01-c1r` |
+| Bảo | `python -m dms_lab create-tasks --clips c1 --replica 2` | Theo `dms_lab/tasks.py:71–79` và `SUBMISSION.md`, tạo **2 task** đuôi `-r2`: state `g01-c1-r2` (video) và landmark `g01-c1-r2` (3 ảnh tổng hợp, không có `g01-c1r`) |
 
 ### Bước 1 · Chốt cách gán & làm Round 1 độc lập
 
@@ -55,14 +55,16 @@
 - [x] **Trên máy Khanh, ngày 07/12/2026.** Đã xuất bản trước/sau c1 và c3, kiểm 4 ảnh landmark c3, tái kiểm state, đo hai lượt c1 cục bộ trên 150 cặp điểm và ghi quyết định cho từng cờ QC. [Bàn giao và kết quả](../round2/README.md).
 
 - [ ] **Khanh:** Ghép hai bản theo tên ảnh, không theo thứ tự frame nội bộ của task. Đo IAA trên 3 ảnh tổng hợp `g01-c1` theo rubric; ghi rõ số ảnh/cặp điểm đủ điều kiện và bất đồng về khả năng quan sát nếu schema có thuộc tính này. Không tính ảnh LaPa, state hay bản đã phân xử vào IAA này.
-- [ ] **Điệp:** Sau khi Khanh ghi nhận IAA, phân xử các ca overlap của Kiên–Bảo; ghi tên ảnh hoặc frame nguồn, lựa chọn của hai bên và lý do quyết định. Tổng hợp ca biên từ vòng kiểm chéo.
+- [x] **Điệp (07/12/2026):** Kiểm chéo độc lập **480 frame state `g01-c1`** (`dms_lab` CLI + đo pixel từng frame, 0 mismatch) và nghiệm thu pixel **480 frame `g01-c3` + 3 ảnh anchor PNG**; lập [phiếu QC `g01-c1`](../round2/qc-form-c1.csv) (13/18 mục pass, 5 mục landmark `n/a` chờ ZIP kênh riêng), chuẩn hóa [review-log-standard.csv](../round2/review-log-standard.csv) (19 dòng đủ 18 cột `ISSUE_COLS`), tổng hợp 21 ca biên & khung phân xử overlap tại [edge-cases-adjudication.csv](../round2/edge-cases-adjudication.csv), tính [qc-summary.json](../round2/qc-summary.json) bằng `dms_lab qc` và bàn giao [gói Bonus Checker](../bonus/README.md) (14/14 pytest pass). [Chi tiết bàn giao Điệp](../round2/diep-handover.md).
+- [ ] **Điệp:** Sau khi Khanh ghi nhận IAA trên cặp **độc lập** Kiên–Bảo (`-r2` gồm cả state và landmark), phân xử các dòng `OV-01`–`OV-04` trong [edge-cases-adjudication.csv](../round2/edge-cases-adjudication.csv) và kiểm trực tiếp ZIP landmark `c1`/`c3` (cập nhật 5 dòng `n/a` ở `qc-form-c1.csv`) khi nhận qua kênh riêng; xác nhận nguồn bản gán gốc `c3` nếu có bản CVAT riêng khác task 38/39.
 - [x] **Khanh:** Rà c3 trên CVAT local, sửa hai cụm môi ở ảnh 170 và 217, xuất lại và đối chiếu kết quả sau sửa. [Phiếu QC c3/c3r](../round2/qc-form-c3.csv).
-- [ ] **Kiên, Điệp:** Kiểm chéo theo bảng phân vai; gửi lỗi cho chủ clip sửa, rồi xác nhận lại trên bản xuất cuối. Gắn mỗi lỗi state với clip và mốc frame/thời gian; lỗi landmark với tên ảnh và điểm liên quan.
+- [ ] **Kiên:** Kiểm chéo `g01-c2` theo bảng phân vai (điền `qc-form-c2.csv` 18 mục); gửi lỗi cho Khanh sửa nếu có, rồi xác nhận lại trên bản xuất cuối.
 
 ### Bước 3 · Chốt báo cáo & gói nộp
 
 - [x] **Khanh:** Chuẩn bị gói ZIP c2/c3, phiếu QC, nhật ký và [bảng so sánh c1 trên hai lượt local](../round2/overlap-c1.csv) cho trưởng nhóm.
-- [ ] **Khanh** gửi bảng IAA Kiên–Bảo và mẫu số khi nhận được hai bản độc lập; **Điệp** gửi log phân xử cùng các lỗi còn mở; **Kiên, Khanh, Điệp** gửi bản xuất cuối cho Bảo theo phạm vi được phép.
+- [x] **Điệp:** Bàn giao [diep-handover.md](../round2/diep-handover.md), [qc-form-c1.csv](../round2/qc-form-c1.csv), [review-log-standard.csv](../round2/review-log-standard.csv), [edge-cases-adjudication.csv](../round2/edge-cases-adjudication.csv), [qc-summary.json](../round2/qc-summary.json) và [bonus/](../bonus/README.md) cho trưởng nhóm.
+- [ ] **Khanh** gửi bảng IAA Kiên–Bảo và mẫu số khi nhận được hai bản độc lập (`state-r2` + `landmark-r2`); **Điệp** chốt phân xử `OV-01`–`OV-04` sau khi có IAA độc lập; **Kiên, Khanh, Điệp** gửi bản xuất cuối cho Bảo theo phạm vi được phép.
 - [ ] **Bảo:** Điền [báo cáo nhóm](REPORT.md) bằng kết quả thật, kiểm đủ artifact theo đề Day21 và rà quyền chia sẻ trước khi nộp. Không đóng gói ảnh LaPa để phân phối; kiểm bản export không nhúng ảnh ngoài ý muốn.
 
 ---

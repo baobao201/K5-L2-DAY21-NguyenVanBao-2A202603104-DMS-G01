@@ -6,6 +6,8 @@ Nhóm: **Bảo** (lead), **Kiên**, **Khanh**, **Điệp**. Lab gồm gán trạ
 
 [Bàn giao Round 2, kết quả QC và so sánh hai lượt landmark c1](round2/README.md).
 
+[Bàn giao Round 2 của Điệp (kiểm chéo g01-c1, nghiệm thu g01-c3, log ca biên & QC summary)](round2/diep-handover.md) · [Gói Bonus QC Checkers chỉ đọc (Geometry + Temporal)](bonus/README.md).
+
 ## Bắt đầu
 
 1. Mở [phân công nhóm](report/TEAM.md) để tra clip, lệnh dry-run và người kiểm chéo. Đọc [guideline làm việc](GUIDELINE.md) trước khi gán.

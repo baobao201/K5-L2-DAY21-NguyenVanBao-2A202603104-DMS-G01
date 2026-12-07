@@ -4,3 +4,8 @@
 
 # Keep independent overlap drafts out of Git until both annotators have exported.
 /.local/
+
+# Python / pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,395 @@
+{
+  "benchmark_geometry": {
+    "total_cases": 21,
+    "tn": 10,
+    "tp": 10,
+    "fp": 0,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9091,
+    "f1": 0.9524,
+    "elapsed_ms": 7.855,
+    "details": [
+      {
+        "case": "valid_open_1x",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_open_0.5x",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_open_2.5x",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_closed_eyes_T06",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_closed_lips_T06",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_both_closed_T06",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_offset_face",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_mask_22_outside",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_sunglasses_16_outside",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_hand_8_occluded",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "fault_eye_swap_p16_p20",
+        "expected": true,
+        "expected_rule": "X_GEO_SELF_INTERSECT",
+        "got_rules": [
+          "X_GEO_SELF_INTERSECT"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_eye_swap_p23_p25",
+        "expected": true,
+        "expected_rule": "X_GEO_SELF_INTERSECT",
+        "got_rules": [
+          "X_GEO_SELF_INTERSECT"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_outer_lip_cross",
+        "expected": true,
+        "expected_rule": "X_GEO_SELF_INTERSECT",
+        "got_rules": [
+          "X_GEO_SELF_INTERSECT"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_inner_lip_cross",
+        "expected": true,
+        "expected_rule": "X_GEO_SELF_INTERSECT",
+        "got_rules": [
+          "X_GEO_SELF_INTERSECT"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_inner_above_outer_1x",
+        "expected": true,
+        "expected_rule": "X_GEO_INNER_OUTSIDE_OUTER",
+        "got_rules": [
+          "X_GEO_INNER_OUTSIDE_OUTER"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_inner_below_outer_0.5x",
+        "expected": true,
+        "expected_rule": "X_GEO_INNER_OUTSIDE_OUTER",
+        "got_rules": [
+          "X_GEO_INNER_OUTSIDE_OUTER"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_brow_reversal",
+        "expected": true,
+        "expected_rule": "X_GEO_ORDER_REVERSAL",
+        "got_rules": [
+          "X_GEO_ORDER_REVERSAL"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_nose_inverted",
+        "expected": true,
+        "expected_rule": "X_GEO_ORDER_REVERSAL",
+        "got_rules": [
+          "X_GEO_ORDER_REVERSAL"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_lr_eye_swap",
+        "expected": true,
+        "expected_rule": "X_GEO_ORDER_REVERSAL",
+        "got_rules": [
+          "X_GEO_ORDER_REVERSAL"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_visible_outside_box",
+        "expected": true,
+        "expected_rule": "X_GEO_VISIBLE_OUTSIDE_BOX",
+        "got_rules": [
+          "X_GEO_VISIBLE_OUTSIDE_BOX"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_collinear_closed_eye_swap",
+        "expected": true,
+        "expected_rule": "X_GEO_SELF_INTERSECT",
+        "got_rules": [],
+        "verdict": "FN"
+      }
+    ]
+  },
+  "benchmark_temporal": {
+    "total_cases": 16,
+    "tn": 6,
+    "tp": 8,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1": 0.8889,
+    "elapsed_ms": 10.108,
+    "details": [
+      {
+        "case": "valid_steady_open",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_normal_blink_4f",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_1f_monotonic_half",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_droop_half_19f",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_confirmed_yawn_30f",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_partial_end_15f",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [],
+        "verdict": "TN"
+      },
+      {
+        "case": "valid_unknown_gap_no_bridge",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [
+          "X_TMP_FLICKER"
+        ],
+        "verdict": "FP"
+      },
+      {
+        "case": "valid_fast_mirror_glance_2f",
+        "expected": false,
+        "expected_rule": "",
+        "got_rules": [
+          "X_TMP_FLICKER"
+        ],
+        "verdict": "FP"
+      },
+      {
+        "case": "fault_1f_gaze_flicker",
+        "expected": true,
+        "expected_rule": "X_TMP_FLICKER",
+        "got_rules": [
+          "X_TMP_FLICKER"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_2f_head_flicker",
+        "expected": true,
+        "expected_rule": "X_TMP_FLICKER",
+        "got_rules": [
+          "X_TMP_FLICKER"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_broken_eyes_closed_1f",
+        "expected": true,
+        "expected_rule": "X_TMP_BROKEN_EVENT",
+        "got_rules": [
+          "X_TMP_BROKEN_EVENT",
+          "X_TMP_FLICKER"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_broken_yawn_2f",
+        "expected": true,
+        "expected_rule": "X_TMP_BROKEN_EVENT",
+        "got_rules": [
+          "X_TMP_BROKEN_EVENT",
+          "X_TMP_FLICKER"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_near_thr_eyes_15f",
+        "expected": true,
+        "expected_rule": "X_TMP_NEAR_THRESHOLD",
+        "got_rules": [
+          "X_TMP_NEAR_THRESHOLD"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_near_thr_yawn_29f",
+        "expected": true,
+        "expected_rule": "X_TMP_NEAR_THRESHOLD",
+        "got_rules": [
+          "X_TMP_NEAR_THRESHOLD"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_long_half_drift_171f",
+        "expected": true,
+        "expected_rule": "X_TMP_LONG_HALF_EYE",
+        "got_rules": [
+          "X_TMP_LONG_HALF_EYE"
+        ],
+        "verdict": "TP"
+      },
+      {
+        "case": "fault_gaze_road_while_closed",
+        "expected": true,
+        "expected_rule": "X_TMP_GAZE_WHILE_CLOSED",
+        "got_rules": [
+          "X_TMP_GAZE_WHILE_CLOSED"
+        ],
+        "verdict": "TP"
+      }
+    ]
+  },
+  "real_and_fixture_runs": {
+    "g01_before": {
+      "geometry": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_clip": {}
+      },
+      "temporal": {
+        "flags_total": 9,
+        "by_rule": {
+          "X_TMP_GAZE_WHILE_CLOSED": 5,
+          "X_TMP_LONG_HALF_EYE": 1,
+          "X_TMP_NEAR_THRESHOLD": 3
+        },
+        "by_clip": {
+          "g01-c1": 6,
+          "g01-c2": 1,
+          "g01-c3": 2
+        }
+      }
+    },
+    "g01_after": {
+      "geometry": {
+        "flags_total": 0,
+        "by_rule": {},
+        "by_clip": {}
+      },
+      "temporal": {
+        "flags_total": 3,
+        "by_rule": {
+          "X_TMP_NEAR_THRESHOLD": 3
+        },
+        "by_clip": {
+          "g01-c1": 1,
+          "g01-c2": 1,
+          "g01-c3": 1
+        }
+      }
+    },
+    "fixtures_public": {
+      "clean": {
+        "geometry": {
+          "flags_total": 0,
+          "by_rule": {}
+        },
+        "temporal": {
+          "flags_total": 2,
+          "by_rule": {
+            "X_TMP_GAZE_WHILE_CLOSED": 2
+          }
+        }
+      },
+      "corrupt": {
+        "geometry": {
+          "flags_total": 0,
+          "by_rule": {}
+        },
+        "temporal": {
+          "flags_total": 2,
+          "by_rule": {
+            "X_TMP_GAZE_WHILE_CLOSED": 2
+          }
+        }
+      }
+    }
+  }
+}

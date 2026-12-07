@@ -4,7 +4,7 @@
 
 - **Nhóm:** `day21-g01` · **Bảo** (trưởng nhóm), **Kiên**, **Khanh**, **Điệp**.
 - **Phạm vi:** Gán trạng thái tài xế theo video (state) và điểm mốc khuôn mặt trên ảnh (landmark).
-- **Trạng thái báo cáo:** Đã kiểm dữ liệu, có guideline làm việc và nháp overlap riêng của Bảo. Khanh đã bàn giao [hai ZIP Round 1 của g01-c2](../round1/c1-c3/c2.md) cho Kiên kiểm chéo. Đã kiểm lại sáu task chính trên CVAT của Khanh, bàn giao c1/c3 và đo hai lượt landmark c1 trên 150 cặp điểm. IAA Kiên–Bảo còn chờ xác nhận nguồn độc lập. [Kết quả Round 2](../round2/README.md). Phân công chi tiết ở [TEAM.md](TEAM.md).
+- **Trạng thái báo cáo:** Đã kiểm dữ liệu, đối chiếu repo đề `K5-Track2-Day21-DMS` (`dms_lab 1.1.0`), có guideline làm việc và nháp overlap riêng của Bảo. Khanh đã bàn giao [hai ZIP Round 1 của g01-c2](../round1/c1-c3/c2.md) cho Kiên kiểm chéo và hoàn tất rà 6 task chính trên CVAT ([Round 2](../round2/README.md)). Điệp đã hoàn tất kiểm chéo độc lập **480 frame state `g01-c1`**, nghiệm thu pixel **`g01-c3` + 3 ảnh anchor PNG**, lập phiếu QC `c1`, chuẩn hóa log review 18 cột, tổng hợp 21 ca biên & khung phân xử, chạy `dms_lab qc` (`Hold` trung thực) và hoàn thiện 2 Bonus Checker chỉ đọc ([bàn giao của Điệp](../round2/diep-handover.md) · [bonus](../bonus/README.md)). Còn chờ: cặp overlap **độc lập** Kiên–Bảo (`-r2`), kiểm chéo `c2` của Kiên và đối chiếu ZIP landmark `c1`/`c3` qua kênh riêng. Phân công chi tiết ở [TEAM.md](TEAM.md).
 
 | Thành viên | Round 1 — Phụ trách | Round 2 — Kiểm chéo / tổng hợp |
 |---|---|---|
@@ -56,7 +56,7 @@ Ngày 07/12/2026, preflight trên máy Khanh đạt 28/29 kiểm tra và có m�
 
 Bản chính và replica trên máy Khanh ghép đủ ba ảnh c1 ở frame 24, 143 và 292. Trên hai bản trước sửa, cả 150/150 cặp điểm đều visible, nằm trong dung sai ±5 px mỗi trục và có NME gộp 0,002055. Mẫu số NME là 150 cặp, chuẩn hóa bằng đường chéo box mặt của từng ảnh tham chiếu. [Kết quả từng ảnh](../round2/overlap-c1.csv).
 
-Student repo ghi Codex thực hiện cả hai lượt local. IAA độc lập cần hai bản khóa riêng của Kiên và Bảo. Sau khi xác minh nguồn, Khanh đo lại trên đúng cặp và Điệp phân xử nếu có bất đồng.
+Student repo ghi Codex thực hiện cả hai lượt local. IAA độc lập cần hai bản khóa riêng của Kiên và Bảo. Lưu ý đối chiếu từ `dms_lab/tasks.py` (dòng 71–79) và `SUBMISSION.md`: lệnh `create-tasks --clips c1 --replica 2` tạo **2 task đuôi `-r2`** (cả `state-g01-c1-r2` và `landmark-g01-c1-r2`, tương ứng 2 ZIP trong `submission/exports/overlap/`). Điệp đã lập sẵn khung phân xử (`OV-01`–`OV-04`) tại [edge-cases-adjudication.csv](../round2/edge-cases-adjudication.csv) và sẽ phân xử ngay sau khi Khanh đo `compare --intersect` trên cặp độc lập.
 
 ### 3.4. QA và bàn giao
 
@@ -66,14 +66,57 @@ Student repo ghi Codex thực hiện cả hai lượt local. IAA độc lập c�
 | Landmark | Đủ 12 box và 600 điểm, mỗi ảnh 7 cụm cùng group. Đã bổ sung 21 điểm bị che ở c1/c3 và hiệu chỉnh hai cụm môi trong ở c3 frame 170, 217. C2 khớp bản đã giao. [Phiếu QC c3 của Khanh](../round2/qc-form-c3.csv). |
 | QC trước → sau | Sáu task chính từ 3 error và 1 review xuống 0 error và 4 review. Ba cờ sau sửa thuộc các cụm bị che đã có điểm ước lượng. Cờ còn lại là c1 frame 468–479. Cả hai lượt có 0 blocker. |
 | Bàn giao | [Vị trí ZIP trên máy Khanh](../round1/c1-c3/README.md) · [Các quyết định QC](../round2/qc-live.csv) · [Nhật ký rà video](../round2/review-log.csv). |
-| Chốt nhóm | Kiên xác nhận c2, Điệp xác nhận nguồn c3 và phân xử khi có cặp độc lập. Bảo xác nhận quyết định QA và nộp bài. |
+| Chốt nhóm | Điệp đã kiểm chéo state `c1` ([qc-form-c1.csv](../round2/qc-form-c1.csv), 13/18 `pass`, 5 mục landmark `n/a` chờ ZIP), nghiệm thu pixel `c3`, chuẩn hóa [review-log-standard.csv](../round2/review-log-standard.csv) và tổng hợp [edge-cases-adjudication.csv](../round2/edge-cases-adjudication.csv). Chờ Kiên kiểm `c2`, nhận cặp độc lập `-r2` Kiên–Bảo để Điệp phân xử `OV-01`–`OV-04`, Điệp xác nhận nguồn gốc `c3` + kiểm ZIP landmark `c1/c3` kênh riêng, và Bảo chốt gói `submission/` trên fork public. |
+
+**Quyết định QC tách riêng mẫu số theo tầng** (chạy `python -m dms_lab qc` từ [qc-input-before.yaml](../round2/qc-input-before.yaml) & [qc-input-after.yaml](../round2/qc-input-after.yaml) → [qc-summary.json](../round2/qc-summary.json)):
+
+| Tầng (không cộng mẫu số) | Round 1 (Before) | Tỷ lệ R1 | Round 2 (After) | Tỷ lệ R2 |
+|---|---:|---:|---:|---:|
+| `A_state_frames` (visible) | 299 / 1.432 | 20,88% | 0 / 1.432 | 0,00% |
+| `A_landmark_points` | 37 / 600 | 6,17% | 0 / 600 | 0,00% |
+| `B_events` | 2 / 5 | 40,00% | 0 / 4 | 0,00% |
+| **Quyết định `dms_lab qc`** | **Hold** *(tỷ lệ thuộc Rework toàn lô)* | — | **Hold** *(chờ `reference_ok` & review `c2` để chuyển `Release`)* | — |
+
+### 3.5. Bonus Checker chỉ đọc (Hướng A Geometry & Hướng B Temporal)
+
+Điệp xây dựng 2 extension chỉ đọc tuân thủ `dms_lab.student_extensions.protocol.Extension` ([bonus/README.md](../bonus/README.md)), không tự sửa nhãn, chạy qua `python -m dms_lab.student_extensions.run`, đạt **14/14 pytest pass (`0,17 s`)**:
+
+- **Option A — Geometry (`g01-geometry-checker`):** `X_GEO_SELF_INTERSECT`, `X_GEO_INNER_OUTSIDE_OUTER`, `X_GEO_ORDER_REVERSAL`, `X_GEO_VISIBLE_OUTSIDE_BOX` (100% bất biến tỷ lệ, không báo nhầm mắt nhắm/môi khép T06). Benchmark 21 ca: **Precision = 1,0000 · Recall = 0,9091 · F1 = 0,9524** (`7,86 ms`, 1 FN cộng tuyến mắt nhắm). Trên landmark `g01-c2` (200 điểm): `0` cờ.
+- **Option B — Temporal (`g01-temporal-checker`):** `X_TMP_FLICKER`, `X_TMP_BROKEN_EVENT`, `X_TMP_NEAR_THRESHOLD`, `X_TMP_LONG_HALF_EYE`, `X_TMP_GAZE_WHILE_CLOSED`. Benchmark 16 ca: **Precision = 0,8000 · Recall = 1,0000 · F1 = 0,8889** (`10,11 ms`, 2 FP đã phân tích). Trên dữ liệu thật G01 (1.440 frame): **Round 1 phát 9 cờ → Round 2 còn 3 cờ** (`X_TMP_NEAR_THRESHOLD` tại `c1:331–359`, `c2:267–295`, `c3:15–29`); đặc biệt **bắt trúng lỗi drift quên keyframe `g01-c1` `294–467` (174f)** mà baseline `dms_lab check` bỏ sót hoàn toàn.
 
 ---
 
-## 4. Bài học & Retro cuối buổi
+## 4. Bài học, Hạn chế & Retro cuối buổi
 
-Các mục dưới đây là điểm cần đối chiếu khi có bản gán, chưa phải lỗi đã phát hiện trong nhãn.
-
-1. **Trạng thái mắt và khả năng quan sát là hai việc khác nhau.** [Frame 170 của c3](../prepared/anchors/g01-c3_f00170.png) cho thấy một mắt bị che. Khi kiểm QA, ghi cách nhóm phân biệt điểm bị che với điểm thay đổi hình dạng do mắt nhắm.
+1. **Trạng thái mắt và khả năng quan sát là hai việc khác nhau.** [Frame 170 của c3](../prepared/anchors/g01-c3_f00170.png) cho thấy bàn tay che kín `mattrai` (`p14–p21`), còn phần tay dọc `x=[261,287]` che khóe môi ngoài `p30` (`x=283`) nhưng **không** che khóe môi trong `p42` (`x=294`, cách 7 px). Giữ 8 điểm mắt ở `occluded/hand` (chấp nhận `VISIBILITY_MIN` là `false_positive`, khớp `demo/expected/adjudication.yaml`).
 2. **Ảnh xám có thể ảnh hưởng cách đọc tín hiệu hướng nhìn.** Dùng [frame 179 của c2](../prepared/anchors/g01-c2_f00179.png) khi thảo luận QC; đối chiếu với các frame liền kề trước khi chốt mốc state, không suy ra trạng thái của cả đoạn từ một ảnh.
-3. **Giới hạn mẫu IAA:** Ba ảnh overlap đều thuộc một clip tổng hợp. Khi viết kết luận, nêu rõ mẫu nhỏ này không đại diện cho ảnh LaPa, các kịch bản còn lại hoặc độ đồng thuận trên state.
+3. **Giới hạn mẫu IAA & yêu cầu nguồn độc lập:** Hai lượt `g01-c1` trên máy Khanh không được dùng thay IAA độc lập Kiên–Bảo. Ba ảnh overlap chỉ thuộc 1 clip tổng hợp, không đại diện cho ảnh thật LaPa hay kịch bản che khuất/ảnh xám.
+4. **Hạn chế quy ước chéo `gaze` (`EC-16`, `EC-17`):**
+   - Khi **1 mắt không thấy, 1 mắt mở rõ (`eye_right=open`)**: `c1:140–147` đặt `gaze=road`, còn `c3:164–177` đặt `gaze=unknown` — nhóm cần chốt 1 luật duy nhất trước khi nộp.
+   - Khi **2 mắt khép kín** (66 frame cả 3 clip): nhóm đặt nhất quán `gaze=unknown, phone_event=unknown` (không đoán đồng tử), khác với `fixtures/public/clean/day21-g00-state-fx01.xml` (`gaze=road, phone_event=false`). Cần ghi rõ trong `submission/report.md`.
+5. **Trade-off ảnh thật LaPa `g01-c2r` (`EC-15`):** `g01-c2r` hiện có 16 điểm mắt `outside/sunglasses` (hợp lệ §4.3), nhưng `STUDENT_LAB.md §4.4` chấm vị trí 50 điểm trên LaPa (ngưỡng 8% `p14–p26`) và tính điểm `outside`/thiếu là sai vị trí. Kiên và Khanh cần chốt giữ hay ước lượng `occluded`.
+6. **Phạm vi dữ liệu trong repo Git:** Hai ZIP landmark `c1`/`c3` chuyển qua kênh riêng và 3 ảnh LaPa nằm ngoài Git (theo [ATTRIBUTION.md](../ATTRIBUTION.md)), nên 5 mục landmark trong [qc-form-c1.csv](../round2/qc-form-c1.csv) đang để `n/a` chờ kiểm cục bộ.
+
+---
+
+## 5. Phiên bản, lệnh tái lập & bảng đóng góp (sẵn sàng cho `submission/README.md`)
+
+- **Phiên bản:** `CVAT 2.83.0` (máy Khanh), `dms_lab 1.1.0`, `guideline dms-lab-v1.1`, `Python 3.12.10`.
+- **Lệnh kiểm chứng cốt lõi:**
+
+  ```powershell
+  python scripts/check_package.py
+  python -m dms_lab normalize --input exports/after --out work/after --manifest manifests
+  python -m dms_lab check --input work/after --out reports/after
+  python -m dms_lab compare --ref work/after --pred work/before --out qc/compare_before_after.json
+  python -m dms_lab qc --before round2/qc-input-before.yaml --input round2/qc-input-after.yaml --out round2/qc-summary.json
+  python -m pytest bonus/test_extensions.py -v
+  python bonus/run_experiments.py --dms-repo <path-to-K5-Track2-Day21-DMS>
+  ```
+
+| Thành viên | Vai trò | Đóng góp |
+|---|---|---|
+| Bảo (`2A202603104`) | Trưởng nhóm · Overlap `-r2` | Kiểm dữ liệu đầu vào (`check_package.py`), soạn `GUIDELINE.md`, gán độc lập `g01-c1-r2`, tổng hợp QA & chốt fork/tag nộp bài. |
+| Kiên | Annotator A (`c1`) · Reviewer `c2` | Phụ trách `g01-c1` (state + landmark `c1/c1r`), kiểm chéo `g01-c2` của Khanh. |
+| Khanh | Annotator B (`c2`) · Reviewer `c3` · Data/IAA | Gán `g01-c2` (0 cờ), chạy `preflight`/`normalize`/`check`, kiểm chéo & sửa `c3` (`qc-form-c3.csv`), rà state `c1`, đo IAA `compare --intersect`. |
+| Điệp (`2A202603057`) | Annotator C (`c3`) · Reviewer `c1` · Adjudicator · Bonus | Phụ trách & nghiệm thu pixel `g01-c3`, kiểm chéo độc lập `g01-c1` (`qc-form-c1.csv`), chuẩn hóa `review-log-standard.csv`, tổng hợp 21 ca biên & khung phân xử (`edge-cases-adjudication.csv`), chạy `dms_lab qc` (`qc-summary.json`), xây dựng 2 Bonus Checker (`bonus/`: Geometry + Temporal). |

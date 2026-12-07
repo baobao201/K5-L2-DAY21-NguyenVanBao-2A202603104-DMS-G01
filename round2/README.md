@@ -62,3 +62,12 @@ Rà lại đường khép môi trên hai ảnh 170 và 217 cho thấy các khóe
 Tất cả 150 cặp đều visible ở hai lượt và nằm trong dung sai ±5 px theo từng trục. NME là trung bình khoảng cách Euclid của 150 cặp, mỗi khoảng cách chia cho đường chéo hộp mặt của bản chính trên cùng ảnh. Phép đo chỉ dùng ba ảnh tổng hợp. [CSV theo tên ảnh và mẫu số](overlap-c1.csv) · [Kết quả JSON cùng SHA-256 hai ZIP trước sửa](agreement-local.json).
 
 Kiên còn xác nhận phần kiểm chéo c2. Sau khi có cặp độc lập, Điệp có thể phân xử các bất đồng thực tế và Bảo chốt QA nhóm.
+
+## Bổ sung bàn giao kiểm chéo & phân xử của Điệp (07/12/2026)
+
+- [Báo cáo bàn giao tổng hợp của Điệp (`2A202603057`)](diep-handover.md) — gồm bảng kiểm toán tiến độ, nghiệm thu pixel `g01-c3` (480 frame + zoom 3 ảnh anchor), kiểm chéo độc lập `g01-c1`, phát hiện sai lệch `--replica 2` (`state` + `landmark`) và checklist nộp `submission/`.
+- [Phiếu QC kiểm chéo `g01-c1` / `g01-c1r`, 18 mục](qc-form-c1.csv) — 13/18 `pass` trên video state; 5 mục landmark ghi `n/a` chờ ZIP kênh riêng.
+- [Nhật ký review chuẩn `dms_lab` (18 cột `ISSUE_COLS`, 19 dòng)](review-log-standard.csv) — bổ sung đầy đủ `status`, `decision`, `evidence_ref` (giữ nguyên [review-log.csv](review-log.csv) gốc của Khanh).
+- [Bảng tổng hợp ca biên & sổ phân xử overlap toàn nhóm (21 dòng)](edge-cases-adjudication.csv) — gồm 2 phát hiện nhất quán `gaze` (`EC-16`, `EC-17`), lưu ý `g01-c2r` LaPa (`EC-15`) và 4 dòng chờ overlap độc lập (`OV-01`–`OV-04`).
+- [Quyết định QC tách tầng (`dms_lab qc`)](qc-summary.json) sinh từ [qc-input-before.yaml](qc-input-before.yaml) và [qc-input-after.yaml](qc-input-after.yaml) (`Hold` trung thực do chờ cặp độc lập Kiên–Bảo & review `c2`).
+- [Gói Bonus Checker chỉ đọc (Geometry + Temporal, 14/14 pytest pass)](../bonus/README.md).

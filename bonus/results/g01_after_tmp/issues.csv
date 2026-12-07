@@ -1,0 +1,4 @@
+issue_id,rule_id,severity,clip_id,source_frame_start,source_frame_end,face_uid,point_id,field,observed,expected,evidence_ref,job_id,review_url,status,reviewer,decision,annotation_version
+X_TMP_NEAR_THRESHOLD-07fc3fbd78,X_TMP_NEAR_THRESHOLD,review,g01-c1,331,359,,,yawn,mouth=yawn for 29 frames (29/30 threshold; 1f short),"double-check start/end boundaries (330, 331, 359, 360); threshold=30f @ 30fps",states.csv source_frame 331..359,,,open,,,
+X_TMP_NEAR_THRESHOLD-50d2248c7a,X_TMP_NEAR_THRESHOLD,review,g01-c2,267,295,,,phone,gaze=phone for 29 frames (29/30 threshold; 1f short),"double-check start/end boundaries (266, 267, 295, 296); threshold=30f @ 30fps",states.csv source_frame 267..295,,,open,,,
+X_TMP_NEAR_THRESHOLD-e267754ac4,X_TMP_NEAR_THRESHOLD,review,g01-c3,15,29,,,eyes_closed,eye=closed for 15 frames (15/16 threshold; 1f short),"double-check start/end boundaries (14, 15, 29, 30); threshold=16f @ 30fps",states.csv source_frame 15..29,,,open,,,
