@@ -46,18 +46,23 @@
 - [x] **Bảo:** Soạn [guideline làm việc](../GUIDELINE.md) và tách quy tắc đã có trong gói khỏi phần chờ schema chính thức.
 - [ ] **Bảo:** Khi có student repo, chốt thứ tự landmark, quy ước trái/phải, mã visibility và ranh giới đoạn state theo `dms-lab-v1.1`. Dùng ảnh pilot ngoài ba ảnh overlap nếu cần thảo luận trước.
 - [x] **Bảo:** Ghi tọa độ nháp trên cả 3 ảnh replica 2, lưu riêng và loại khỏi commit. Đây chưa phải bản xuất CVAT; không chia sẻ nháp trước khi cả hai bản gán được khóa.
-- [ ] **Kiên, Khanh, Điệp:** Tạo và gán task state/landmark clip mình sở hữu; kiểm `driver_id`, `face_uid` và đúng khuôn mặt LaPa theo tọa độ trong [README gói G01](../README_day21-g01.md).
+- [x] **Khanh:** Hoàn tất và xuất hai task c2. Kiểm lại từ ZIP đọc đủ 480 frame, 4 hộp mặt và 200 điểm. [Hai ZIP cho Kiên](../round1/c1-c3/c2.md).
+- [ ] **Kiên, Điệp:** Tạo và gán task state/landmark clip mình sở hữu; kiểm `driver_id`, `face_uid` và đúng khuôn mặt LaPa theo tọa độ trong [README gói G01](../README_day21-g01.md).
 - [ ] **Kiên & Bảo:** Gán 3 ảnh overlap độc lập theo cùng guideline; không trao đổi lựa chọn nhãn hoặc xem bản của nhau trước khi khóa và xuất hai bản Round 1. Bàn giao hai bản gốc cho Khanh, không ghi đè sau khi sửa.
 
 ### Bước 2 · Đo IAA, phân xử & Round 2
 
+- [x] **Trên máy Khanh, ngày 07/12/2026.** Đã xuất bản trước/sau c1 và c3, kiểm 4 ảnh landmark c3, tái kiểm state, đo hai lượt c1 cục bộ trên 150 cặp điểm và ghi quyết định cho từng cờ QC. [Bàn giao và kết quả](../round2/README.md).
+
 - [ ] **Khanh:** Ghép hai bản theo tên ảnh, không theo thứ tự frame nội bộ của task. Đo IAA trên 3 ảnh tổng hợp `g01-c1` theo rubric; ghi rõ số ảnh/cặp điểm đủ điều kiện và bất đồng về khả năng quan sát nếu schema có thuộc tính này. Không tính ảnh LaPa, state hay bản đã phân xử vào IAA này.
 - [ ] **Điệp:** Sau khi Khanh ghi nhận IAA, phân xử các ca overlap của Kiên–Bảo; ghi tên ảnh hoặc frame nguồn, lựa chọn của hai bên và lý do quyết định. Tổng hợp ca biên từ vòng kiểm chéo.
-- [ ] **Kiên, Khanh, Điệp:** Kiểm chéo theo bảng phân vai; gửi lỗi cho chủ clip sửa, rồi xác nhận lại trên bản xuất cuối. Gắn mỗi lỗi state với clip và mốc frame/thời gian; lỗi landmark với tên ảnh và điểm liên quan.
+- [x] **Khanh:** Rà c3 trên CVAT local, sửa hai cụm môi ở ảnh 170 và 217, xuất lại và đối chiếu kết quả sau sửa. [Phiếu QC c3/c3r](../round2/qc-form-c3.csv).
+- [ ] **Kiên, Điệp:** Kiểm chéo theo bảng phân vai; gửi lỗi cho chủ clip sửa, rồi xác nhận lại trên bản xuất cuối. Gắn mỗi lỗi state với clip và mốc frame/thời gian; lỗi landmark với tên ảnh và điểm liên quan.
 
 ### Bước 3 · Chốt báo cáo & gói nộp
 
-- [ ] **Khanh** gửi bảng IAA và mẫu số; **Điệp** gửi log phân xử cùng các lỗi còn mở; **Kiên, Khanh, Điệp** gửi bản xuất cuối cho Bảo theo phạm vi được phép.
+- [x] **Khanh:** Chuẩn bị gói ZIP c2/c3, phiếu QC, nhật ký và [bảng so sánh c1 trên hai lượt local](../round2/overlap-c1.csv) cho trưởng nhóm.
+- [ ] **Khanh** gửi bảng IAA Kiên–Bảo và mẫu số khi nhận được hai bản độc lập; **Điệp** gửi log phân xử cùng các lỗi còn mở; **Kiên, Khanh, Điệp** gửi bản xuất cuối cho Bảo theo phạm vi được phép.
 - [ ] **Bảo:** Điền [báo cáo nhóm](REPORT.md) bằng kết quả thật, kiểm đủ artifact theo đề Day21 và rà quyền chia sẻ trước khi nộp. Không đóng gói ảnh LaPa để phân phối; kiểm bản export không nhúng ảnh ngoài ý muốn.
 
 ---

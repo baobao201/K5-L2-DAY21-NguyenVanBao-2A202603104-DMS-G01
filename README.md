@@ -2,7 +2,9 @@
 
 Nhóm: **Bảo** (lead), **Kiên**, **Khanh**, **Điệp**. Lab gồm gán trạng thái tài xế (state) trên 3 video và gán điểm mốc khuôn mặt (landmark) trên ảnh.
 
-[Bàn giao Round 1 của Khanh (g01-c2) cho Kiên kiểm chéo ở Round 2](round1/khanh/README.md).
+[Bàn giao Round 1 của Khanh (g01-c2) cho Kiên kiểm chéo ở Round 2](round1/c1-c3/c2.md).
+
+[Bàn giao Round 2, kết quả QC và so sánh hai lượt landmark c1](round2/README.md).
 
 ## Bắt đầu
 
