@@ -1,0 +1,28 @@
+# QC input — Round 1 (before review/fix), Day 21 DMS Group G01
+# Denominators are kept strictly per layer (never summed across layers).
+# Recomputed via official `python -m dms_lab compare` & `submission/qc/review_log.csv` on 2026-12-07.
+layers:
+  - name: A_state_frames
+    sample_n: 1432          # visible frames: c1=480, c2=472 (8 outside: 118..125), c3=480
+    confirmed_errors: 299   # exact `dms_lab compare` frames_any_error on 9 core fields (c1=231, c3=68, c2=0; incl. 215 strict eye errors)
+    critical_unresolved: 0
+    systemic: true          # systemic keyframe drift on c1 f297..467 (171f half->open) + missing review_reason on unknown/occluded
+  - name: A_landmark_points
+    sample_n: 600           # 12 images x 50 pts (200 in repo for c2; 400 reported on Khanh's CVAT for c1/c3)
+    confirmed_errors: 37    # 21 missing pts (c1r: 5+8, c3:170: 8) + 16 moitrong pts p42-p49 re-anchored on c3:170 & c3:217 (corners off 7-8 px > 5 px)
+    critical_unresolved: 0
+    systemic: false
+  - name: B_events
+    sample_n: 5             # exact `dms_lab compare` n_units before: 3 TP + 2 FP (c1 yawn 331..359 [29f], c3 eyes_closed 16..29 [14f]); plus 1 missed partial c1 468..479
+    confirmed_errors: 2     # 2 FP events exceeding threshold rule (40.0%); event_error_rate=0.40
+    critical_unresolved: 0
+    systemic: false
+permission_ok: true
+reference_ok: false         # no independent Kien-Bao overlap adjudicated in Round 1
+guideline_ok: true
+coverage_ok: false          # incomplete submission ZIP sets; some counts are historical
+review_complete: false
+notes:
+  - "Round 1 snapshot: state c1/c2/c3 ZIPs + landmark c2 ZIP verified locally; landmark c1/c3 counts sourced from submission/qc/review_log.csv."
+  - "Even excluding gaze-while-closed convention tightening, strict eye-state errors alone are 215/1432 (15.01% > 10%)."
+  - "Note: if reference_ok were true, decision would still be Rework (batch) due to A_state_frames > 10% and B_events = 40%."

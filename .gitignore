@@ -1,11 +1,33 @@
-# LaPa images are supplied separately for coursework, not distributed through Git.
-/prepared/anchors/*r_lapa_*.jpg
-/data/prepared/anchors/*r_lapa_*.jpg
-
-# Keep independent overlap drafts out of Git until both annotators have exported.
-/.local/
-
-# Python / pytest caches
+.env
+.venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+data/raw/
+data/prepared/
+/work/
+/reports/
+/exports/
+submissions/*
+!submissions/.gitkeep
+demo/media/
+demo/runs/
+demo/manifests/tasks.json
+demo/backups/
+*.mp4
+.DS_Store
+demo/manifests/assignments.csv
+instructor_private/
+*.task
+
+# group package and working folders: never commit (group repos are public; LaPa licence forbids redistribution).
+# Only submission/ (text labels and reports, no media) is committed.
+/data/
+/qc/
+/.local/
+submission.zip
+day21-g*-package.zip
+submission/**/*.mp4
+submission/**/*.png
+submission/**/*.jpg
+submission/**/*.jpeg

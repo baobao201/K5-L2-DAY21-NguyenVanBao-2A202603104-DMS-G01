@@ -1,0 +1,31 @@
+# QC input — Round 2 (after review/fix, current Git repo snapshot 2026-12-07), Day 21 DMS Group G01
+# Denominators are kept strictly per layer (never summed across layers).
+# HONEST STATUS: Hold until (1) independent Kien-Bao overlap (-r2 state + landmark) is measured & adjudicated,
+# (2) Kien completes cross-review of g01-c2, and (3) Diep verifies private landmark ZIPs of g01-c1 & g01-c3 locally.
+layers:
+  - name: A_state_frames
+    sample_n: 1432          # visible frames: c1=480 (checked), c3=480 (checked), c2=472 (pending Kien review)
+    confirmed_errors: 0     # 0 confirmed remaining errors on checked c1+c3 (960 frames); c2 has 0 automatic flags
+    critical_unresolved: 0
+    systemic: false
+  - name: A_landmark_points
+    sample_n: 600           # 12 images x 50 pts (200 in repo for c2; 400 reported fixed on Khanh's CVAT, pending local ZIP audit)
+    confirmed_errors: 0     # 3 residual VISIBILITY_MIN flags adjudicated false_positive (occluded estimated points)
+    critical_unresolved: 0
+    systemic: false
+  - name: B_events
+    sample_n: 4             # total events in events.csv: 3 confirmed (c1:18-33, c1:278-293, c3:282-311) + 1 pending (c1:468-479, partial_end=1)
+    confirmed_errors: 0     # 0 errors; partial event 468..479 is kept pending per guideline §4.2
+    critical_unresolved: 0
+    systemic: false
+permission_ok: true
+reference_ok: false         # BLOCKING RELEASE: independent Kien-Bao overlap (-r2) not yet verified & adjudicated
+guideline_ok: true
+coverage_ok: false          # incomplete submission ZIP sets; some counts are historical
+review_complete: false      # pending Kien cross-review of g01-c2 and Diep adjudication of independent overlap
+notes:
+  - "All checked layers currently have 0.0% confirmed error rate (A_state_frames: 0/1432, A_landmark_points: 0/600, B_events: 0/4)."
+  - "The c2 offline technical audit checked the available Before ZIPs only (480 frames, 200 points, no automatic flags). It does not confirm c2 After or replace visual review."
+  - "Per STUDENT_LAB.md §5 & dms_lab/qc.py, decision stays Hold while reference_ok=false / review_complete=false."
+  - "Once Kien-Bao independent overlap is adjudicated (reference_ok=true), Kien signs off c2 (review_complete=true), and landmark c1/c3 ZIPs are verified (coverage_ok=true) with all layers <= 5%, re-run `dms_lab qc` to transition to Release."
+  - "Open cross-clip calibration items (EC-16, EC-17) and LaPa c2r outside-vs-occluded note (EC-15) are tracked in submission/qc/edge_cases_adjudication.csv."

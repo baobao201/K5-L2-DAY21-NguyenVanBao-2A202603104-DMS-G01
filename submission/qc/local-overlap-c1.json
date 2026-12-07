@@ -1,0 +1,71 @@
+{
+  "provenance": "Two local CVAT passes on Khanh's machine. Pre-review exports compared by image name and point ID.",
+  "per_image": [
+    {
+      "image": "g01-c1_f00024.png",
+      "matched": 50,
+      "evaluable": 50,
+      "visibility_disagreements": 0,
+      "within_tolerance": 50,
+      "nme_n": 50,
+      "nme": 0.0017337596933723084
+    },
+    {
+      "image": "g01-c1_f00143.png",
+      "matched": 50,
+      "evaluable": 50,
+      "visibility_disagreements": 0,
+      "within_tolerance": 50,
+      "nme_n": 50,
+      "nme": 0.0026927123760472614
+    },
+    {
+      "image": "g01-c1_f00292.png",
+      "matched": 50,
+      "evaluable": 50,
+      "visibility_disagreements": 0,
+      "within_tolerance": 50,
+      "nme_n": 50,
+      "nme": 0.0017387129886645542
+    }
+  ],
+  "aggregate": {
+    "faces_ref": 3,
+    "faces_pred_matched": 3,
+    "points_expected": 150,
+    "missing": 0,
+    "status_errors": 0,
+    "evaluable_coords": 150,
+    "within_tolerance": 150,
+    "coord_errors": 0,
+    "point_errors": 0,
+    "point_error_rate": 0.0,
+    "nme": 0.002055061686028041,
+    "nme_n": 150,
+    "status_confusion": {
+      "visible->visible": 150
+    },
+    "tolerance_px": {
+      "visible": 5,
+      "occluded": 20
+    },
+    "errors_per_face": {
+      "g01-c1@143": 0,
+      "g01-c1@24": 0,
+      "g01-c1@292": 0
+    }
+  },
+  "sources": [
+    {
+      "pass": "main",
+      "archive": "day21-g01-landmark-g01-c1.zip",
+      "sha256": "1709219e75b12ccf45d94fa895dcd92e93e1d906d8c5e6e18ae2077bbdea0e51"
+    },
+    {
+      "pass": "overlap",
+      "archive": "day21-g01-landmark-g01-c1-r2.zip",
+      "sha256": "8e433602d095488f2d094327a8a94d5cd5a21dc802861cf350f3992de7c4e8fc"
+    }
+  ],
+  "official_independent_iaa": "pending independently produced inputs from Kiên and Bảo"
+}
