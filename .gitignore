@@ -1,0 +1,6 @@
+# LaPa images are supplied separately for coursework, not distributed through Git.
+/prepared/anchors/*r_lapa_*.jpg
+/data/prepared/anchors/*r_lapa_*.jpg
+
+# Keep independent overlap drafts out of Git until both annotators have exported.
+/.local/

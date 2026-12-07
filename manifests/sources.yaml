@@ -1,0 +1,19 @@
+sources:
+- source_id: synth-v1
+  kind: synthetic_render
+  license_id: CC0-synthetic
+  permission_ref: perm-synth-0001
+  allowed_purpose:
+  - teaching
+  - annotation
+  redistribute: true
+- source_id: lapa-test
+  kind: public_dataset
+  license_id: LaPa-non-commercial-teaching
+  permission_ref: lapa-licence-teaching
+  allowed_purpose:
+  - teaching
+  - annotation
+  redistribute: false
+  citation: Liu et al., A New Dataset and Boundary-Attention Semantic Segmentation
+    for Face Parsing, AAAI 2020 (LaPa)

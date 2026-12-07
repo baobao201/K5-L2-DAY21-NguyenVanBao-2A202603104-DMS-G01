@@ -1,0 +1,84 @@
+# Quản lý nhóm & Phân công Lab Ngày 21 — Gán nhãn DMS trên CVAT
+
+## 1. Tổng quan nhóm & Gói dữ liệu
+
+- **Nhóm `day21-g01`:** **Bảo** (trưởng nhóm), **Kiên**, **Khanh**, **Điệp**.
+- **State:** 3 video cabin tổng hợp, mỗi video 16 giây, 30 fps, 480 frame; tổng cộng **1.440 frame nguồn**. Số frame không phải số nhãn phải vẽ thủ công.
+- **Landmark:** Mỗi clip có 3 ảnh tổng hợp và 1 ảnh thật LaPa đi kèm: **12 ảnh nguồn duy nhất**. Bản overlap của `g01-c1` chỉ lặp lại 3 ảnh tổng hợp, không thêm video state hay ảnh LaPa.
+- **Căn cứ:** [README gói G01](../README_day21-g01.md), [manifest clip](../manifests/clips.csv), [bảng ánh xạ frame](../manifests/frame_map.csv), [metadata nguồn](../manifests/sources.yaml) và [điều kiện sử dụng LaPa](../ATTRIBUTION.md). Gói không có mã student repo `dms_lab`, rubric đầy đủ hay bộ nhãn chuẩn (gold).
+
+---
+
+## 2. Phân vai & Đổi vai (Round 1 → Round 2)
+
+| Thành viên | Round 1 — Vai trò | Phần gán chính | Round 2 — Kiểm chéo & bàn giao |
+|---|---|---|---|
+| **Bảo** *(Trưởng nhóm)* | Data Lead & phụ trách guideline; annotator độc lập cho overlap | Replica 2 của `g01-c1`: chỉ landmark trên frame nguồn 24, 143, 292 | Tổng hợp QA, chốt báo cáo và gói nộp; nhờ Điệp phân xử bất đồng overlap vì Bảo là một trong hai người gán |
+| **Kiên** | Chủ clip `g01-c1` — mệt mỏi | State 480 frame nguồn; landmark 3 ảnh tổng hợp + 1 ảnh `g01-c1r` | Kiểm chéo `g01-c2`, ưu tiên mốc đổi trạng thái và phân biệt hướng nhìn với hướng đầu |
+| **Khanh** | Chủ clip `g01-c2` — mất tập trung, ảnh xám mô phỏng | State 480 frame nguồn; landmark 3 ảnh tổng hợp + 1 ảnh `g01-c2r` | Kiểm chéo `g01-c3`; ghép cặp và tính IAA landmark từ hai bản xuất gốc của `g01-c1` |
+| **Điệp** | Chủ clip `g01-c3` — che khuất | State 480 frame nguồn; landmark 3 ảnh tổng hợp + 1 ảnh `g01-c3r` | Kiểm chéo `g01-c1`, phân xử ca overlap sau khi đã đo IAA; tổng hợp ca biên và trạng thái sửa |
+
+---
+
+## 3. Bảng phân công theo từng bước (Checklist tiến độ)
+
+### Bước 0 · Kiểm dữ liệu và thiết lập CVAT
+
+- [x] **Bảo — kiểm dữ liệu đầu vào:** Đọc được đủ 3 MP4 (mỗi clip 640 × 480, 30 fps, 16 giây, 480 frame); SHA-256 của 3 MP4 và 3 ảnh LaPa khớp manifest; đủ 12 ảnh trong bảng ánh xạ. Nhóm có thể chạy lại bằng [script kiểm gói](../scripts/check_package.py).
+- [ ] **Bảo:** Đối chiếu student repo và đề Day21 để chốt schema state/landmark, định dạng xuất, cách chấm và danh sách tệp nộp. Đặt gói ở đúng thư mục `data/` của student repo theo README, rồi kiểm kết quả các lệnh dưới đây với manifest gốc.
+
+  ```bash
+  python -m dms_lab preflight
+  python -m dms_lab prepare --manifest data/manifests/clips.csv --out data/prepared --seed 21
+  ```
+
+- [ ] **Kiên, Khanh, Điệp, Bảo:** Dry-run bằng các lệnh dưới đây trên cấu hình CVAT của từng người. Sau khi kiểm đúng đầu vào và phạm vi task, chạy lại với `--apply`. Chỉ đưa ảnh LaPa vào môi trường CVAT nội bộ được môn học cho phép; nếu chưa xác nhận môi trường thì vẫn làm được phần tổng hợp, không đưa ảnh thật lên dịch vụ ngoài.
+
+| Người chạy | Lệnh dry-run theo mẫu README | Phạm vi cần kiểm trước khi tạo |
+|---|---|---|
+| Kiên | `python -m dms_lab create-tasks --clips c1` | State `g01-c1` và landmark `g01-c1` + `g01-c1r` |
+| Khanh | `python -m dms_lab create-tasks --clips c2` | State `g01-c2` và landmark `g01-c2` + `g01-c2r` |
+| Điệp | `python -m dms_lab create-tasks --clips c3` | State `g01-c3` và landmark `g01-c3` + `g01-c3r` |
+| Bảo | `python -m dms_lab create-tasks --clips c1 --replica 2` | Chỉ 3 ảnh tổng hợp `g01-c1`; không tạo thêm task state và không có `g01-c1r` |
+
+### Bước 1 · Chốt cách gán & làm Round 1 độc lập
+
+- [x] **Bảo:** Soạn [guideline làm việc](../GUIDELINE.md) và tách quy tắc đã có trong gói khỏi phần chờ schema chính thức.
+- [ ] **Bảo:** Khi có student repo, chốt thứ tự landmark, quy ước trái/phải, mã visibility và ranh giới đoạn state theo `dms-lab-v1.1`. Dùng ảnh pilot ngoài ba ảnh overlap nếu cần thảo luận trước.
+- [x] **Bảo:** Ghi tọa độ nháp trên cả 3 ảnh replica 2, lưu riêng và loại khỏi commit. Đây chưa phải bản xuất CVAT; không chia sẻ nháp trước khi cả hai bản gán được khóa.
+- [ ] **Kiên, Khanh, Điệp:** Tạo và gán task state/landmark clip mình sở hữu; kiểm `driver_id`, `face_uid` và đúng khuôn mặt LaPa theo tọa độ trong [README gói G01](../README_day21-g01.md).
+- [ ] **Kiên & Bảo:** Gán 3 ảnh overlap độc lập theo cùng guideline; không trao đổi lựa chọn nhãn hoặc xem bản của nhau trước khi khóa và xuất hai bản Round 1. Bàn giao hai bản gốc cho Khanh, không ghi đè sau khi sửa.
+
+### Bước 2 · Đo IAA, phân xử & Round 2
+
+- [ ] **Khanh:** Ghép hai bản theo tên ảnh, không theo thứ tự frame nội bộ của task. Đo IAA trên 3 ảnh tổng hợp `g01-c1` theo rubric; ghi rõ số ảnh/cặp điểm đủ điều kiện và bất đồng về khả năng quan sát nếu schema có thuộc tính này. Không tính ảnh LaPa, state hay bản đã phân xử vào IAA này.
+- [ ] **Điệp:** Sau khi Khanh ghi nhận IAA, phân xử các ca overlap của Kiên–Bảo; ghi tên ảnh hoặc frame nguồn, lựa chọn của hai bên và lý do quyết định. Tổng hợp ca biên từ vòng kiểm chéo.
+- [ ] **Kiên, Khanh, Điệp:** Kiểm chéo theo bảng phân vai; gửi lỗi cho chủ clip sửa, rồi xác nhận lại trên bản xuất cuối. Gắn mỗi lỗi state với clip và mốc frame/thời gian; lỗi landmark với tên ảnh và điểm liên quan.
+
+### Bước 3 · Chốt báo cáo & gói nộp
+
+- [ ] **Khanh** gửi bảng IAA và mẫu số; **Điệp** gửi log phân xử cùng các lỗi còn mở; **Kiên, Khanh, Điệp** gửi bản xuất cuối cho Bảo theo phạm vi được phép.
+- [ ] **Bảo:** Điền [báo cáo nhóm](REPORT.md) bằng kết quả thật, kiểm đủ artifact theo đề Day21 và rà quyền chia sẻ trước khi nộp. Không đóng gói ảnh LaPa để phân phối; kiểm bản export không nhúng ảnh ngoài ý muốn.
+
+---
+
+## 4. Bảng sở hữu sản phẩm bàn giao
+
+Đây là danh mục theo dõi nội bộ; tên tệp và hạng mục bắt buộc cần đối chiếu đề Day21.
+
+| Sản phẩm | Người chịu trách nhiệm | Tiêu chí bàn giao |
+|---|---|---|
+| [Bảng đối chiếu task và dữ liệu](REPORT.md#32-gán-nhãn-round-1-trên-cvat) | **Bảo** lập bảng; từng người xác nhận task mình tạo | Tên/ID task, loại task, clip, số ảnh hoặc frame, phiên bản guideline |
+| Bản xuất state và landmark chính | **Kiên**, **Khanh**, **Điệp** | 3 bộ state và 3 bộ landmark chính; đúng mapping, định danh và định dạng đề yêu cầu |
+| Hai bản gán overlap và bảng IAA | **Kiên**, **Bảo** xuất bản gốc; **Khanh** đo | Chỉ 3 ảnh tổng hợp trùng nhau, hai bản gốc còn nguyên, có mô tả chỉ số và mẫu số |
+| Log ca biên, phân xử và QC | **Điệp** tổng hợp; mỗi reviewer góp kết quả | Có vị trí lỗi, căn cứ xử lý, người sửa và kết quả tái kiểm |
+| [Báo cáo tổng hợp](REPORT.md) và gói nộp | **Bảo** | Số liệu khớp bản xuất, các hạng mục chưa đạt được ghi rõ và không phân phối ảnh LaPa |
+
+---
+
+## 5. Quy tắc tra nhanh
+
+1. **Track state:** Dùng `driver_id=drv-g01` cho cả 3 clip; tra mốc đổi trạng thái theo dòng video trong bảng ánh xạ.
+2. **Face box:** Dùng `face_uid=<clip_id>-drv`; ví dụ `g01-c1-drv` cho ảnh tổng hợp và `g01-c1r-drv` cho ảnh thật. Với LaPa, đặt `role=driver` và chỉ gán mặt mục tiêu theo tọa độ README, không gán những người khác trong ảnh.
+3. **Overlap:** Giữ riêng bản gốc độc lập và bản đã sửa/phân xử. Gói không có gold cung cấp sẵn; bản nhóm phân xử nếu có không được mô tả là gold của đề.
+4. **Chốt chất lượng:** Không áp mã lỗi, ngưỡng điểm hoặc quy tắc Release/Hold/Rework của Day20 cho Day21 khi chưa có căn cứ từ đề.
