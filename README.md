@@ -2,6 +2,8 @@
 
 Nhóm: **Bảo** (lead), **Kiên**, **Khanh**, **Điệp**. Lab gồm gán trạng thái tài xế (state) trên 3 video và gán điểm mốc khuôn mặt (landmark) trên ảnh.
 
+[Bàn giao Round 1 của Khanh (g01-c2) cho Kiên kiểm chéo ở Round 2](round1/khanh/README.md).
+
 ## Bắt đầu
 
 1. Mở [phân công nhóm](report/TEAM.md) để tra clip, lệnh dry-run và người kiểm chéo. Đọc [guideline làm việc](GUIDELINE.md) trước khi gán.

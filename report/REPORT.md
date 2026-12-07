@@ -4,7 +4,7 @@
 
 - **Nhóm:** `day21-g01` · **Bảo** (trưởng nhóm), **Kiên**, **Khanh**, **Điệp**.
 - **Phạm vi:** Gán trạng thái tài xế theo video (state) và điểm mốc khuôn mặt trên ảnh (landmark).
-- **Trạng thái báo cáo:** Đã kiểm dữ liệu, có guideline làm việc và nháp overlap riêng của Bảo. Chưa có bằng chứng tạo task, xuất nhãn, đo đồng thuận hay hoàn tất QA. Phân công chi tiết ở [TEAM.md](TEAM.md).
+- **Trạng thái báo cáo:** Đã kiểm dữ liệu, có guideline làm việc và nháp overlap riêng của Bảo. Khanh đã bàn giao [hai ZIP Round 1 của g01-c2](../round1/khanh/README.md) cho Kiên kiểm chéo. IAA và quyết định QA toàn nhóm đang chờ kết quả. Phân công chi tiết ở [TEAM.md](TEAM.md).
 
 | Thành viên | Round 1 — Phụ trách | Round 2 — Kiểm chéo / tổng hợp |
 |---|---|---|
@@ -46,8 +46,8 @@ Từ [README gói G01](../README_day21-g01.md): track state dùng `driver_id=drv
 |---|---|---|---|---|
 | Kiên | `g01-c1` · state | 480 frame nguồn | — | Chưa có |
 | Kiên | `g01-c1` · landmark chính | 3 ảnh tổng hợp + 1 ảnh LaPa | — | Chưa có |
-| Khanh | `g01-c2` · state | 480 frame nguồn | — | Chưa có |
-| Khanh | `g01-c2` · landmark chính | 3 ảnh tổng hợp + 1 ảnh LaPa | — | Chưa có |
+| Khanh | `g01-c2` · state | 480 frame nguồn | 36 (CVAT của Khanh) | [ZIP Round 1](../round1/khanh/day21-g01-state-g01-c2.zip) · chờ Kiên kiểm chéo |
+| Khanh | `g01-c2` · landmark chính | 3 ảnh tổng hợp + 1 ảnh LaPa | 37 (CVAT của Khanh) | [ZIP Round 1](../round1/khanh/day21-g01-landmark-g01-c2.zip) · chờ Kiên kiểm chéo |
 | Điệp | `g01-c3` · state | 480 frame nguồn | — | Chưa có |
 | Điệp | `g01-c3` · landmark chính | 3 ảnh tổng hợp + 1 ảnh LaPa | — | Chưa có |
 | Bảo | `g01-c1` · landmark replica 2 | 3 ảnh tổng hợp | — | Đã có nháp riêng trên 3/3 ảnh; chưa có bản xuất CVAT |
